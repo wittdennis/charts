@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.5](https://github.com/wittdennis/charts/compare/music-assistant-1.0.4...music-assistant-1.0.5) (2026-11-28)
+
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/music-assistant/server docker tag to v2.10.14 ([1f9c3d4](https://github.com/wittdennis/charts/commit/1f9c3d4ed1604599bff74f50871cea735cb5b378))
+
 ## [1.0.4](https://github.com/wittdennis/charts/compare/music-assistant-1.0.3...music-assistant-1.0.4) (2026-11-23)
 
 
