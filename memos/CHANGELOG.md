@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.0.3](https://github.com/wittdennis/charts/compare/memos-3.0.2...memos-3.0.3) (2026-11-28)
+
+
+### Bug Fixes
+
+* **deps:** update dependency usememos/memos to v26.11.3 ([495188c](https://github.com/wittdennis/charts/commit/495188c52f262dc68fc1e7f03be34abe4bee31b0))
+* **deps:** update neosmemo/memos docker tag to v26.11.3 ([9933ff9](https://github.com/wittdennis/charts/commit/9933ff945a8e397adfdac46628f653006403cb0e))
+
 ## [3.0.2](https://github.com/wittdennis/charts/compare/memos-3.0.1...memos-3.0.2) (2026-11-23)
 
 
