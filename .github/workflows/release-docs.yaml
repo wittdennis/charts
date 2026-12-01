@@ -24,7 +24,7 @@ jobs:
         run: |
           GOBIN=/usr/local/bin/ go install github.com/norwoodj/helm-docs/cmd/helm-docs@$HELM_DOCS_VERSION
         env:
-          HELM_DOCS_VERSION: v1.14.2 # renovate: datasource=github-releases depName=norwoodj/helm-docs versioning=semver
+          HELM_DOCS_VERSION: v1.15.1 # renovate: datasource=github-releases depName=norwoodj/helm-docs versioning=semver
 
       - name: determine released chart
         id: chart
