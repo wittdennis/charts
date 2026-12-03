@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.2](https://github.com/wittdennis/charts/compare/ddb-proxy-1.3.1...ddb-proxy-1.3.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **ddb-proxy:** fix ddb-proxy appversion ([cc8b488](https://github.com/wittdennis/charts/commit/cc8b488d9c2c693f891d4a43774682b252a2e97e))
+
 ## [1.3.1](https://github.com/wittdennis/charts/compare/ddb-proxy-1.3.0...ddb-proxy-1.3.1) (2026-10-16)
 
 
