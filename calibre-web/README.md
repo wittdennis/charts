@@ -1,6 +1,6 @@
 # calibre-web
 
-![Version: 1.1.8](https://img.shields.io/badge/Version-1.1.8-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.1.7](https://img.shields.io/badge/AppVersion-1.1.7-informational?style=flat-square)
+![Version: 1.1.9](https://img.shields.io/badge/Version-1.1.9-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.1.7](https://img.shields.io/badge/AppVersion-1.1.7-informational?style=flat-square)
 
 A Helm chart for Calibre-Web.
 Calibre-Web is a web app for browsing, reading and downloading eBooks stored in a Calibre database.
@@ -8,7 +8,7 @@ This chart expects a rootless image with bundled Calibre binaries so it can run 
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | Dennis Witt |  | <https://github.com/wittdennis> |
 ## Source Code
