@@ -1,12 +1,12 @@
 # music-assistant
 
-![Version: 1.0.5](https://img.shields.io/badge/Version-1.0.5-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.10.14](https://img.shields.io/badge/AppVersion-2.10.14-informational?style=flat-square)
+![Version: 1.0.7](https://img.shields.io/badge/Version-1.0.7-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.10.16](https://img.shields.io/badge/AppVersion-2.10.16-informational?style=flat-square)
 
 Helm chart for Music Assistant server
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | Dennis Witt |  | <https://github.com/wittdennis> |
 ## Source Code
