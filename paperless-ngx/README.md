@@ -1,12 +1,12 @@
 # paperless-ngx
 
-![Version: 2.1.15](https://img.shields.io/badge/Version-2.1.15-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.5.1](https://img.shields.io/badge/AppVersion-3.5.1-informational?style=flat-square)
+![Version: 2.1.15](https://img.shields.io/badge/Version-2.1.15-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.6.0](https://img.shields.io/badge/AppVersion-3.6.0-informational?style=flat-square)
 
 A Helm chart for paperless-ngx (https://docs.paperless-ngx.com/)
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | Dennis Witt |  | <https://github.com/wittdennis> |
 ## Source Code
@@ -138,11 +138,12 @@ The `huggingface` backend is different from the other two: it runs the embedding
 | ai.model | string | `nil` | Model to use for the backend. Defaults to `gpt-3.5-turbo` for `openai-like` and `llama3.1` for `ollama`. |
 | ai.outputLanguage | string | `nil` | Language to use for AI suggestions. Defaults to the user's UI language when unset. |
 | ai.requestTimeout | int | `120` | Timeout in seconds for requests to the backend. Increase this for slow or local inference servers. |
-| auth | object | `{"allowSignup":false,"cookieAge":1209600,"defaultGroups":"None","rememberSession":true,"sso":{"allowSignup":true,"autoRedirect":false,"autoSignup":false,"defaultGroups":null,"disableRegularLogin":false,"emailVerification":"optional","providersSecret":{"key":null,"name":null},"syncGroups":false}}` | Authentication settings |
+| auth | object | `{"allowSignup":false,"cookieAge":1209600,"defaultGroups":"None","rememberSession":true,"sessionCleanupCron":null,"sso":{"allowSignup":true,"autoRedirect":false,"autoSignup":false,"defaultGroups":null,"disableRegularLogin":false,"emailVerification":"optional","providersSecret":{"key":null,"name":null},"syncGroups":false}}` | Authentication settings |
 | auth.allowSignup | bool | `false` | Allow users to signup for a new Paperless-ngx account. |
 | auth.cookieAge | int | `1209600` | Login session cookie expiration. Applies if PAPERLESS_ACCOUNT_SESSION_REMEMBER is enabled |
 | auth.defaultGroups | string | `"None"` | Comma seperated list of groups users will be added to when they signup |
 | auth.rememberSession | bool | `true` | If false, sessions will expire at browser close, if true will use `cookieAge` for expiration |
+| auth.sessionCleanupCron | string | `nil` | Cron expression for the cleanup of expired sessions. Set to `disable` to turn the cleanup off. Uses the paperless default when unset. |
 | auth.sso | object | `{"allowSignup":true,"autoRedirect":false,"autoSignup":false,"defaultGroups":null,"disableRegularLogin":false,"emailVerification":"optional","providersSecret":{"key":null,"name":null},"syncGroups":false}` | Settings for single sign-on |
 | auth.sso.allowSignup | bool | `true` | Allow users to signup for a new Paperless-ngx account using any setup third party authentication systems. |
 | auth.sso.autoRedirect | bool | `false` | When enabled users will be automatically be redirected to the first SSO provider login |
@@ -188,8 +189,9 @@ The `huggingface` backend is different from the other two: it runs the embedding
 | email.sending.useTls | bool | `false` | Use tls for email sending |
 | email.sending.user | string | `nil` | User for authentication |
 | fullnameOverride | string | `""` |  |
-| hosting | object | `{"allowedHosts":[],"secretKey":{"create":true,"key":"key","name":null},"trustedClientIpHeader":null,"trustedProxies":[]}` | Settings pertaining to hosting |
-| hosting.allowedHosts | list | `[]` | Additional hostnames paperless accepts requests for, e.g. the in-cluster service name. `localhost` and the hostname of the ingress or route are always allowed. Use `["*"]` to accept any host. |
+| hosting | object | `{"allowedHosts":[],"cookieSecure":null,"secretKey":{"create":true,"key":"key","name":null},"trustedClientIpHeader":null,"trustedProxies":[]}` | Settings pertaining to hosting |
+| hosting.allowedHosts | list | `[]` | Additional hostnames paperless accepts requests for. Hostnames of `route.hostnames` or `ingress.hosts` are added automatically. Once `PAPERLESS_URL` is set (route or ingress enabled) requests for any other hostname are rejected. Use `["*"]` to accept all hosts. See: https://docs.paperless-ngx.com/configuration/#PAPERLESS_ALLOWED_HOSTS |
+| hosting.cookieSecure | bool | `nil` | Marks the session, CSRF and language cookies `Secure` so browsers only send them over HTTPS. When unset it is enabled if route or ingress sets the https `PAPERLESS_URL`, otherwise disabled. |
 | hosting.secretKey | object | `{"create":true,"key":"key","name":null}` | Paperless uses this to make session tokens. If you expose paperless on the internet, you need to change this, since the default secret is well known. |
 | hosting.secretKey.create | bool | `true` | If set to true secret will be created on deploy. When false expects the secret to already exist |
 | hosting.secretKey.key | string | `"key"` | Key of the secret |

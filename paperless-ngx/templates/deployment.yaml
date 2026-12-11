@@ -63,23 +63,38 @@ spec:
             - name: S6_READ_ONLY_ROOT
               value: "1"
             {{- end }}
+            {{- $urlHost := "" }}
             {{- if .Values.route.enabled }}
-            {{- with (first .Values.route.hostnames) }}
+            {{- $urlHost = first (.Values.route.hostnames | default list) }}
+            {{- else if .Values.ingress.enabled }}
+            {{- with (first (.Values.ingress.hosts | default list)) }}
+            {{- $urlHost = .host }}
+            {{- end }}
+            {{- end }}
+            {{- with $urlHost }}
             - name: PAPERLESS_URL
               value: https://{{ . }}
             {{- end }}
-            {{- else if .Values.ingress.enabled }}
-            {{- with (first .Values.ingress.hosts) }}
-            - name: PAPERLESS_URL
-              value: https://{{ .host }}
+            {{- $cookieSecure := .Values.hosting.cookieSecure }}
+            {{- if kindIs "invalid" $cookieSecure }}
+            {{- $cookieSecure = not (empty $urlHost) }}
             {{- end }}
+            - name: PAPERLESS_COOKIE_SECURE
+              value: {{ $cookieSecure | quote }}
+            {{- $allowedHosts := .Values.hosting.allowedHosts | default list }}
+            {{- if .Values.route.enabled }}
+            {{- $allowedHosts = concat $allowedHosts (.Values.route.hostnames | default list) }}
+            {{- else if .Values.ingress.enabled }}
+            {{- range .Values.ingress.hosts }}
+            {{- $allowedHosts = append $allowedHosts .host }}
+            {{- end }}
+            {{- end }}
+            {{- with $allowedHosts }}
+            - name: PAPERLESS_ALLOWED_HOSTS
+              value: {{ . | uniq | join "," | quote }}
             {{- end }}
             {{- with .Values.hosting.trustedProxies }}
             - name: PAPERLESS_TRUSTED_PROXIES
-              value: {{ join "," . | quote }}
-            {{- end }}
-            {{- with .Values.hosting.allowedHosts }}
-            - name: PAPERLESS_ALLOWED_HOSTS
               value: {{ join "," . | quote }}
             {{- end }}
             {{- with .Values.hosting.trustedClientIpHeader }}
@@ -147,6 +162,10 @@ spec:
               value: {{ printf "%d" (.Values.auth.cookieAge | int64) | quote }}
             - name: PAPERLESS_ACCOUNT_SESSION_REMEMBER
               value: {{ .Values.auth.rememberSession | quote }}
+            {{- with .Values.auth.sessionCleanupCron }}
+            - name: PAPERLESS_SESSION_CLEANUP_TASK_CRON
+              value: {{ . | quote }}
+            {{- end }}
             {{- if .Values.auth.sso.providersSecret.name }}
             - name: PAPERLESS_SOCIALACCOUNT_PROVIDERS
               valueFrom:

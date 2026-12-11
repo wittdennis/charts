@@ -66,9 +66,13 @@ hosting:
   # -- Header containing the real client IP for proxies that don't use `X-Forwarded-For` (e.g. `X-Real-IP`, `CF-Connecting-IP`).
   # Takes precedence over `hosting.trustedProxies`.
   trustedClientIpHeader: ~
-  # -- Additional hostnames paperless accepts requests for, e.g. the in-cluster service name. `localhost` and the hostname of the
-  # ingress or route are always allowed. Use `["*"]` to accept any host.
+  # -- Additional hostnames paperless accepts requests for. Hostnames of `route.hostnames` or `ingress.hosts` are added automatically.
+  # Once `PAPERLESS_URL` is set (route or ingress enabled) requests for any other hostname are rejected. Use `["*"]` to accept all hosts.
+  # See: https://docs.paperless-ngx.com/configuration/#PAPERLESS_ALLOWED_HOSTS
   allowedHosts: []
+  # -- (bool) Marks the session, CSRF and language cookies `Secure` so browsers only send them over HTTPS.
+  # When unset it is enabled if route or ingress sets the https `PAPERLESS_URL`, otherwise disabled.
+  cookieSecure: ~
 
 # -- Authentication settings
 auth:
@@ -80,6 +84,8 @@ auth:
   rememberSession: true
   # -- Login session cookie expiration. Applies if PAPERLESS_ACCOUNT_SESSION_REMEMBER is enabled
   cookieAge: 1209600
+  # -- Cron expression for the cleanup of expired sessions. Set to `disable` to turn the cleanup off. Uses the paperless default when unset.
+  sessionCleanupCron: ~
   # -- Settings for single sign-on
   sso:
     # -- Secret containing the provider configuration. See: https://docs.paperless-ngx.com/configuration/?h=redis#PAPERLESS_SOCIALACCOUNT_PROVIDERS for information how to setup.
@@ -411,6 +417,7 @@ livenessProbe:
   httpGet:
     path: /
     port: http
+    # kubelet sends the pod IP as Host, which paperless rejects once allowed hosts are restricted. localhost is always allowed.
     httpHeaders:
       - name: Host
         value: localhost

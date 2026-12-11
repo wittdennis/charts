@@ -132,9 +132,10 @@
           "items": { "type": "string" }
         },
         "trustedClientIpHeader": { "type": ["string", "null"] },
+        "cookieSecure": { "type": ["boolean", "null"] },
         "allowedHosts": {
           "type": ["array", "null"],
-          "items": { "type": "string" }
+          "items": { "type": "string", "minLength": 1 }
         }
       }
     },
@@ -147,6 +148,7 @@
         "defaultGroups": { "type": ["string", "null"] },
         "rememberSession": { "type": "boolean" },
         "cookieAge": { "type": "integer", "minimum": 0 },
+        "sessionCleanupCron": { "type": ["string", "null"] },
         "sso": {
           "type": "object",
           "additionalProperties": false,
@@ -401,7 +403,7 @@
         "enabled": { "type": "boolean" },
         "labels": { "$ref": "#/$defs/stringMap" },
         "annotations": { "$ref": "#/$defs/stringMap" },
-        "hostnames": { "type": ["array", "null"], "items": { "type": "string" } },
+        "hostnames": { "type": "array", "items": { "type": "string", "minLength": 1 } },
         "parentRefs": { "$ref": "#/$defs/objectList" },
         "matches": { "$ref": "#/$defs/objectList" },
         "filters": { "$ref": "#/$defs/objectList" },
@@ -421,7 +423,7 @@
         "className": { "type": "string" },
         "annotations": { "$ref": "#/$defs/stringMap" },
         "hosts": {
-          "type": ["array", "null"],
+          "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
