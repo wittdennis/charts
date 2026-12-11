@@ -1,0 +1,73 @@
+suite: paperless-ngx allowed hosts
+templates:
+  - templates/deployment.yaml
+tests:
+  - it: does not restrict hosts without route, ingress or allowedHosts
+    asserts:
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: PAPERLESS_ALLOWED_HOSTS
+          any: true
+
+  - it: allows all route hostnames merged with allowedHosts
+    set:
+      hosting.allowedHosts: [extra.example.com, a.example.com]
+      route.enabled: true
+      route.hostnames: [a.example.com, b.example.com]
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: PAPERLESS_ALLOWED_HOSTS
+            value: extra.example.com,a.example.com,b.example.com
+
+  - it: does not restrict hosts for a route without hostnames
+    set:
+      route.enabled: true
+    asserts:
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: PAPERLESS_ALLOWED_HOSTS
+          any: true
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: PAPERLESS_URL
+          any: true
+
+  - it: renders when route.hostnames and ingress.hosts are nulled
+    set:
+      route.enabled: true
+      route.hostnames: null
+      ingress.enabled: true
+      ingress.hosts: null
+    asserts:
+      - notFailedTemplate: {}
+
+  - it: allows all ingress hosts
+    set:
+      ingress.enabled: true
+      ingress.hosts:
+        - host: a.example.com
+        - host: b.example.com
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: PAPERLESS_ALLOWED_HOSTS
+            value: a.example.com,b.example.com
+
+  - it: sends localhost as Host header in probes
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].livenessProbe.httpGet.httpHeaders
+          content:
+            name: Host
+            value: localhost
+      - contains:
+          path: spec.template.spec.containers[0].readinessProbe.httpGet.httpHeaders
+          content:
+            name: Host
+            value: localhost
