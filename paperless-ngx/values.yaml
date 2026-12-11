@@ -70,6 +70,9 @@ hosting:
   # Once `PAPERLESS_URL` is set (route or ingress enabled) requests for any other hostname are rejected. Use `["*"]` to accept all hosts.
   # See: https://docs.paperless-ngx.com/configuration/#PAPERLESS_ALLOWED_HOSTS
   allowedHosts: []
+  # -- (bool) Marks the session, CSRF and language cookies `Secure` so browsers only send them over HTTPS.
+  # When unset it is enabled if route or ingress sets the https `PAPERLESS_URL`, otherwise disabled.
+  cookieSecure: ~
 
 # -- Authentication settings
 auth:

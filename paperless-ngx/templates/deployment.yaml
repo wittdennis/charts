@@ -63,17 +63,24 @@ spec:
             - name: S6_READ_ONLY_ROOT
               value: "1"
             {{- end }}
+            {{- $urlHost := "" }}
             {{- if .Values.route.enabled }}
-            {{- with (first (.Values.route.hostnames | default list)) }}
+            {{- $urlHost = first (.Values.route.hostnames | default list) }}
+            {{- else if .Values.ingress.enabled }}
+            {{- with (first (.Values.ingress.hosts | default list)) }}
+            {{- $urlHost = .host }}
+            {{- end }}
+            {{- end }}
+            {{- with $urlHost }}
             - name: PAPERLESS_URL
               value: https://{{ . }}
             {{- end }}
-            {{- else if .Values.ingress.enabled }}
-            {{- with (first (.Values.ingress.hosts | default list)) }}
-            - name: PAPERLESS_URL
-              value: https://{{ .host }}
+            {{- $cookieSecure := .Values.hosting.cookieSecure }}
+            {{- if kindIs "invalid" $cookieSecure }}
+            {{- $cookieSecure = not (empty $urlHost) }}
             {{- end }}
-            {{- end }}
+            - name: PAPERLESS_COOKIE_SECURE
+              value: {{ $cookieSecure | quote }}
             {{- $allowedHosts := .Values.hosting.allowedHosts | default list }}
             {{- if .Values.route.enabled }}
             {{- $allowedHosts = concat $allowedHosts (.Values.route.hostnames | default list) }}

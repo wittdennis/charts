@@ -1,6 +1,6 @@
 # paperless-ngx
 
-![Version: 2.1.15](https://img.shields.io/badge/Version-2.1.15-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.5.1](https://img.shields.io/badge/AppVersion-3.5.1-informational?style=flat-square)
+![Version: 2.1.15](https://img.shields.io/badge/Version-2.1.15-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.6.0](https://img.shields.io/badge/AppVersion-3.6.0-informational?style=flat-square)
 
 A Helm chart for paperless-ngx (https://docs.paperless-ngx.com/)
 
@@ -189,8 +189,9 @@ The `huggingface` backend is different from the other two: it runs the embedding
 | email.sending.useTls | bool | `false` | Use tls for email sending |
 | email.sending.user | string | `nil` | User for authentication |
 | fullnameOverride | string | `""` |  |
-| hosting | object | `{"allowedHosts":[],"secretKey":{"create":true,"key":"key","name":null},"trustedClientIpHeader":null,"trustedProxies":[]}` | Settings pertaining to hosting |
+| hosting | object | `{"allowedHosts":[],"cookieSecure":null,"secretKey":{"create":true,"key":"key","name":null},"trustedClientIpHeader":null,"trustedProxies":[]}` | Settings pertaining to hosting |
 | hosting.allowedHosts | list | `[]` | Additional hostnames paperless accepts requests for. Hostnames of `route.hostnames` or `ingress.hosts` are added automatically. Once `PAPERLESS_URL` is set (route or ingress enabled) requests for any other hostname are rejected. Use `["*"]` to accept all hosts. See: https://docs.paperless-ngx.com/configuration/#PAPERLESS_ALLOWED_HOSTS |
+| hosting.cookieSecure | bool | `nil` | Marks the session, CSRF and language cookies `Secure` so browsers only send them over HTTPS. When unset it is enabled if route or ingress sets the https `PAPERLESS_URL`, otherwise disabled. |
 | hosting.secretKey | object | `{"create":true,"key":"key","name":null}` | Paperless uses this to make session tokens. If you expose paperless on the internet, you need to change this, since the default secret is well known. |
 | hosting.secretKey.create | bool | `true` | If set to true secret will be created on deploy. When false expects the secret to already exist |
 | hosting.secretKey.key | string | `"key"` | Key of the secret |

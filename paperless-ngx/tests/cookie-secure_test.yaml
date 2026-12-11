@@ -1,0 +1,63 @@
+suite: paperless-ngx cookie secure
+templates:
+  - templates/deployment.yaml
+tests:
+  - it: is disabled without route or ingress
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: PAPERLESS_COOKIE_SECURE
+            value: "false"
+
+  - it: is enabled when route sets PAPERLESS_URL
+    set:
+      route.enabled: true
+      route.hostnames: [a.example.com]
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: PAPERLESS_COOKIE_SECURE
+            value: "true"
+
+  - it: is disabled for a route without hostnames
+    set:
+      route.enabled: true
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: PAPERLESS_COOKIE_SECURE
+            value: "false"
+
+  - it: is enabled when ingress sets PAPERLESS_URL
+    set:
+      ingress.enabled: true
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: PAPERLESS_COOKIE_SECURE
+            value: "true"
+
+  - it: honors an explicit false
+    set:
+      hosting.cookieSecure: false
+      ingress.enabled: true
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: PAPERLESS_COOKIE_SECURE
+            value: "false"
+
+  - it: honors an explicit true
+    set:
+      hosting.cookieSecure: true
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: PAPERLESS_COOKIE_SECURE
+            value: "true"

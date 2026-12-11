@@ -132,6 +132,7 @@
           "items": { "type": "string" }
         },
         "trustedClientIpHeader": { "type": ["string", "null"] },
+        "cookieSecure": { "type": ["boolean", "null"] },
         "allowedHosts": {
           "type": ["array", "null"],
           "items": { "type": "string", "minLength": 1 }
