@@ -138,9 +138,10 @@ The `huggingface` backend is different from the other two: it runs the embedding
 | ai.model | string | `nil` | Model to use for the backend. Defaults to `gpt-3.5-turbo` for `openai-like` and `llama3.1` for `ollama`. |
 | ai.outputLanguage | string | `nil` | Language to use for AI suggestions. Defaults to the user's UI language when unset. |
 | ai.requestTimeout | int | `120` | Timeout in seconds for requests to the backend. Increase this for slow or local inference servers. |
-| auth | object | `{"allowSignup":false,"cookieAge":1209600,"defaultGroups":"None","rememberSession":true,"sso":{"allowSignup":true,"autoRedirect":false,"autoSignup":false,"defaultGroups":null,"disableRegularLogin":false,"emailVerification":"optional","providersSecret":{"key":null,"name":null},"syncGroups":false}}` | Authentication settings |
+| auth | object | `{"allowSignup":false,"cookieAge":1209600,"cookieSecure":false,"defaultGroups":"None","rememberSession":true,"sso":{"allowSignup":true,"autoRedirect":false,"autoSignup":false,"defaultGroups":null,"disableRegularLogin":false,"emailVerification":"optional","providersSecret":{"key":null,"name":null},"syncGroups":false}}` | Authentication settings |
 | auth.allowSignup | bool | `false` | Allow users to signup for a new Paperless-ngx account. |
 | auth.cookieAge | int | `1209600` | Login session cookie expiration. Applies if PAPERLESS_ACCOUNT_SESSION_REMEMBER is enabled |
+| auth.cookieSecure | bool | `false` | Mark the session, CSRF and language cookies `Secure`, so browsers only send them over HTTPS. Login over plain HTTP fails when enabled. |
 | auth.defaultGroups | string | `"None"` | Comma seperated list of groups users will be added to when they signup |
 | auth.rememberSession | bool | `true` | If false, sessions will expire at browser close, if true will use `cookieAge` for expiration |
 | auth.sso | object | `{"allowSignup":true,"autoRedirect":false,"autoSignup":false,"defaultGroups":null,"disableRegularLogin":false,"emailVerification":"optional","providersSecret":{"key":null,"name":null},"syncGroups":false}` | Settings for single sign-on |
