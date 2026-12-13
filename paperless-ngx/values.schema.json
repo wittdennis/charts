@@ -147,6 +147,7 @@
         "defaultGroups": { "type": ["string", "null"] },
         "rememberSession": { "type": "boolean" },
         "cookieAge": { "type": "integer", "minimum": 0 },
+        "cookieSecure": { "type": "boolean" },
         "sso": {
           "type": "object",
           "additionalProperties": false,

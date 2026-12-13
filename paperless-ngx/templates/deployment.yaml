@@ -147,6 +147,8 @@ spec:
               value: {{ printf "%d" (.Values.auth.cookieAge | int64) | quote }}
             - name: PAPERLESS_ACCOUNT_SESSION_REMEMBER
               value: {{ .Values.auth.rememberSession | quote }}
+            - name: PAPERLESS_COOKIE_SECURE
+              value: {{ .Values.auth.cookieSecure | quote }}
             {{- if .Values.auth.sso.providersSecret.name }}
             - name: PAPERLESS_SOCIALACCOUNT_PROVIDERS
               valueFrom:

@@ -80,6 +80,8 @@ auth:
   rememberSession: true
   # -- Login session cookie expiration. Applies if PAPERLESS_ACCOUNT_SESSION_REMEMBER is enabled
   cookieAge: 1209600
+  # -- Mark the session, CSRF and language cookies `Secure`, so browsers only send them over HTTPS. Login over plain HTTP fails when enabled.
+  cookieSecure: false
   # -- Settings for single sign-on
   sso:
     # -- Secret containing the provider configuration. See: https://docs.paperless-ngx.com/configuration/?h=redis#PAPERLESS_SOCIALACCOUNT_PROVIDERS for information how to setup.
