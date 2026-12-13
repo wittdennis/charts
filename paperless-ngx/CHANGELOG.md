@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.2.0](https://github.com/wittdennis/charts/compare/paperless-ngx-2.1.15...paperless-ngx-2.2.0) (2026-12-13)
+
+
+### Features
+
+* **paperless-ngx:** add auth.cookieSecure for PAPERLESS_COOKIE_SECURE ([ffea06a](https://github.com/wittdennis/charts/commit/ffea06a652d3068ccd027bc81a28fb2b911a4238))
+
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/paperless-ngx/paperless-ngx docker tag to v3.6.0 ([0280c3d](https://github.com/wittdennis/charts/commit/0280c3d356251f98715b08429e93c69088ebed4e))
+
 ## [2.1.15](https://github.com/wittdennis/charts/compare/paperless-ngx-2.1.14...paperless-ngx-2.1.15) (2026-11-18)
 
 
