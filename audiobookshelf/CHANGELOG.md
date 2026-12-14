@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.6](https://github.com/wittdennis/charts/compare/audiobookshelf-1.1.5...audiobookshelf-1.1.6) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/advplyr/audiobookshelf docker tag to v2.39.0 ([f68a318](https://github.com/wittdennis/charts/commit/f68a318a7e6fcbe36ce50a1234f3c8579f67d930))
+
 ## [1.1.5](https://github.com/wittdennis/charts/compare/audiobookshelf-1.1.4...audiobookshelf-1.1.5) (2026-11-18)
 
 
