@@ -1,6 +1,6 @@
 # audiobookshelf
 
-![Version: 1.1.5](https://img.shields.io/badge/Version-1.1.5-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.38.0](https://img.shields.io/badge/AppVersion-2.38.0-informational?style=flat-square)
+![Version: 1.1.6](https://img.shields.io/badge/Version-1.1.6-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.39.0](https://img.shields.io/badge/AppVersion-2.39.0-informational?style=flat-square)
 
 A Helm chart for Audiobookshelf.
 Audiobookshelf is a self-hosted audiobook and podcast server that syncs listening progress across clients.
@@ -8,7 +8,7 @@ Runs rootless with a read-only root filesystem. Libraries are configured in the 
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | Dennis Witt |  | <https://github.com/wittdennis> |
 ## Source Code
