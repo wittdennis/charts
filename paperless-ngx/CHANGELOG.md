@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.1](https://github.com/wittdennis/charts/compare/paperless-ngx-2.2.0...paperless-ngx-2.2.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/paperless-ngx/paperless-ngx docker tag to v3.6.1 ([7d15ce8](https://github.com/wittdennis/charts/commit/7d15ce85d90a64e7f50b930af433281a1697ea6f))
+
 ## [2.2.0](https://github.com/wittdennis/charts/compare/paperless-ngx-2.1.15...paperless-ngx-2.2.0) (2026-12-13)
 
 
