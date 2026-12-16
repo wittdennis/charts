@@ -580,6 +580,13 @@ All notable changes to this project will be documented in this file. See [conven
 
 - - -
 
+## [15.2.10](https://github.com/wittdennis/charts/compare/foundryvtt-15.2.9...foundryvtt-15.2.10) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/felddy/foundryvtt docker tag to v14.371.1 ([6df5d97](https://github.com/wittdennis/charts/commit/6df5d97cd9fd895b2f1e76e684ae2739046bb20a))
+
 ## [15.2.9](https://github.com/wittdennis/charts/compare/foundryvtt-15.2.8...foundryvtt-15.2.9) (2026-11-30)
 
 
