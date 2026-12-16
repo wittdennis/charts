@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.11](https://github.com/wittdennis/charts/compare/calibre-web-1.1.10...calibre-web-1.1.11) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/wittdennis/calibre-web docker tag to v1.1.9 ([954c109](https://github.com/wittdennis/charts/commit/954c109e2ac17728b5997bcbce149c39a6aaff9f))
+
 ## [1.1.10](https://github.com/wittdennis/charts/compare/calibre-web-1.1.9...calibre-web-1.1.10) (2026-12-08)
 
 
