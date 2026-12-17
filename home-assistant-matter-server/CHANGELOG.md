@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.1.2](https://github.com/wittdennis/charts/compare/home-assistant-matter-server-5.1.1...home-assistant-matter-server-5.1.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/matter-js/matterjs-server docker tag to v1.6.2 ([62f03aa](https://github.com/wittdennis/charts/commit/62f03aa79a29355dc70582769e2c3df8714fe3cc))
+
 ## [5.1.1](https://github.com/wittdennis/charts/compare/home-assistant-matter-server-5.1.0...home-assistant-matter-server-5.1.1) (2026-11-26)
 
 
