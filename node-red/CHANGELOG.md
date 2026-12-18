@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.7](https://github.com/wittdennis/charts/compare/node-red-2.1.6...node-red-2.1.7) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** update nodered/node-red docker tag to v5.0.12 ([6eeff12](https://github.com/wittdennis/charts/commit/6eeff12dc931b2f1f0673f78ed1762799acfb324))
+
 ## [2.1.6](https://github.com/wittdennis/charts/compare/node-red-2.1.5...node-red-2.1.6) (2026-12-16)
 
 
