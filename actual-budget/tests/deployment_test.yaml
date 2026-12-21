@@ -1,0 +1,258 @@
+suite: actual-budget.deployment value dependencies
+templates:
+  - templates/deployment.yaml
+tests:
+  - it: renders with the default values
+    asserts:
+      - notFailedTemplate: {}
+      - isKind:
+          of: Deployment
+      - equal:
+          path: spec.replicas
+          value: 1
+
+  # The server keeps its state in SQLite files on a ReadWriteOnce volume, so two pods must never overlap
+  - it: replaces the pod instead of rolling it
+    asserts:
+      - equal:
+          path: spec.strategy
+          value:
+            type: Recreate
+
+  - it: defaults the image tag to the chart appVersion
+    chart:
+      appVersion: 9.9.9
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/actualbudget/actual-server:9.9.9
+
+  - it: prefers an explicit image tag over the appVersion
+    chart:
+      appVersion: 9.9.9
+    set:
+      image.tag: 1.0.0
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/actualbudget/actual-server:1.0.0
+
+  # The image does not set a user
+  - it: runs as the image's actual user
+    asserts:
+      - equal:
+          path: spec.template.spec.securityContext.runAsUser
+          value: 1001
+      - equal:
+          path: spec.template.spec.securityContext.runAsNonRoot
+          value: true
+      - equal:
+          path: spec.template.spec.containers[0].securityContext.readOnlyRootFilesystem
+          value: true
+
+  - it: does not mount a service account token by default
+    asserts:
+      - equal:
+          path: spec.template.spec.automountServiceAccountToken
+          value: false
+
+  - it: passes the login methods
+    set:
+      login:
+        method: password
+        allowedMethods:
+          - password
+          - openid
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ACTUAL_LOGIN_METHOD
+            value: password
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ACTUAL_ALLOWED_LOGIN_METHODS
+            value: password,openid
+
+  - it: leaves openid out unless it is the login method
+    asserts:
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ACTUAL_OPENID_CLIENT_SECRET_FILE
+            value: /etc/actual/openid/client-secret
+      - lengthEqual:
+          path: spec.template.spec.volumes
+          count: 2
+
+  - it: configures openid with the client secret as a file
+    set:
+      login:
+        method: openid
+        allowedMethods:
+          - openid
+      openid:
+        discoveryUrl: https://auth.example.com/.well-known/openid-configuration
+        clientId: actual
+        existingSecret: actual-oidc
+        existingSecretKey: secret
+        serverHostname: https://budget.example.com
+        userCreationMode: login
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ACTUAL_OPENID_DISCOVERY_URL
+            value: https://auth.example.com/.well-known/openid-configuration
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ACTUAL_OPENID_CLIENT_ID
+            value: actual
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ACTUAL_OPENID_CLIENT_SECRET_FILE
+            value: /etc/actual/openid/client-secret
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ACTUAL_OPENID_SERVER_HOSTNAME
+            value: https://budget.example.com
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ACTUAL_OPENID_ENFORCE
+            value: "true"
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ACTUAL_USER_CREATION_MODE
+            value: login
+      - contains:
+          path: spec.template.spec.containers[0].volumeMounts
+          content:
+            name: openid
+            mountPath: /etc/actual/openid
+            readOnly: true
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: openid
+            secret:
+              secretName: actual-oidc
+              items:
+                - key: secret
+                  path: client-secret
+
+  # The server keeps accepting every allowed method that still has stored credentials
+  - it: accepts only openid when openid is enforced
+    set:
+      login:
+        method: openid
+        allowedMethods:
+          - password
+          - openid
+      openid:
+        discoveryUrl: https://auth.example.com/.well-known/openid-configuration
+        clientId: actual
+        existingSecret: actual-oidc
+        serverHostname: https://budget.example.com
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ACTUAL_ALLOWED_LOGIN_METHODS
+            value: openid
+
+  - it: keeps the allowed methods when openid is not enforced
+    set:
+      login:
+        method: openid
+        allowedMethods:
+          - password
+          - openid
+      openid:
+        discoveryUrl: https://auth.example.com/.well-known/openid-configuration
+        clientId: actual
+        existingSecret: actual-oidc
+        serverHostname: https://budget.example.com
+        enforce: false
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ACTUAL_ALLOWED_LOGIN_METHODS
+            value: password,openid
+
+  - it: appends extra environment variables
+    set:
+      extraEnv:
+        - name: ACTUAL_TOKEN_EXPIRATION
+          value: openid-provider
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ACTUAL_TOKEN_EXPIRATION
+            value: openid-provider
+
+  - it: mounts the data claim at the data directory
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].volumeMounts
+          content:
+            name: data
+            mountPath: /data
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ACTUAL_DATA_DIR
+            value: /data
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: data
+            persistentVolumeClaim:
+              claimName: RELEASE-NAME-actual-budget-data
+
+  - it: uses an existing claim
+    set:
+      persistence.data.existingVolumeClaim: budget-data
+    asserts:
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: data
+            persistentVolumeClaim:
+              claimName: budget-data
+
+  - it: falls back to an emptyDir without persistence
+    set:
+      persistence.data.enabled: false
+    asserts:
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: data
+            emptyDir: {}
+
+  - it: probes the health endpoint on the named port
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.httpGet
+          value:
+            path: /health
+            port: http
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe.httpGet
+          value:
+            path: /health
+            port: http
+      - equal:
+          path: spec.template.spec.containers[0].ports[0]
+          value:
+            name: http
+            containerPort: 5006
+            protocol: TCP

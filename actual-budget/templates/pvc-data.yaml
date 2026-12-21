@@ -1,0 +1,17 @@
+{{- if and .Values.persistence.data.enabled (not .Values.persistence.data.existingVolumeClaim) }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "actual-budget.dataPvcName" . }}
+  labels:
+    {{- include "actual-budget.labels" . | nindent 4 }}
+spec:
+  {{- with .Values.persistence.data.className }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+  accessModes:
+    - {{ .Values.persistence.data.accessMode | quote }}
+  resources:
+    requests:
+      storage: {{ .Values.persistence.data.size | quote }}
+{{- end }}

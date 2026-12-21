@@ -1,0 +1,15 @@
+suite: actual-budget.test-connection value dependencies
+templates:
+  - templates/tests/test-connection.yaml
+tests:
+  - it: checks the health endpoint through the service
+    set:
+      service.port: 8080
+    asserts:
+      - equal:
+          path: metadata.annotations["helm.sh/hook"]
+          value: test
+      - equal:
+          path: spec.containers[0].args
+          value:
+            - RELEASE-NAME-actual-budget:8080/health
