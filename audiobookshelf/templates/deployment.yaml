@@ -36,6 +36,22 @@ spec:
       automountServiceAccountToken: {{ .Values.serviceAccount.automount }}
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      initContainers:
+        {{- /* The web client rewrites its base path in .next on every start, so .next has to be writable. */}}
+        - name: client-runtime
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          image: "{{ .Values.image.registry }}/{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command:
+            - sh
+            - -c
+            - cp -r /app/client-react/.next/. /client-next/
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - name: client-next
+              mountPath: /client-next
       containers:
         - name: {{ .Chart.Name }}
           securityContext:
@@ -121,6 +137,8 @@ spec:
               mountPath: /config
             - name: metadata
               mountPath: /metadata
+            - name: client-next
+              mountPath: /app/client-react/.next
           {{- range .Values.mediaMounts }}
             - name: {{ .name }}
               mountPath: {{ .mountPath }}
@@ -136,6 +154,8 @@ spec:
           {{- end }}
       volumes:
         - name: tmp
+          emptyDir: {}
+        - name: client-next
           emptyDir: {}
         - name: config
         {{- if .Values.persistence.config.enabled }}

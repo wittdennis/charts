@@ -179,6 +179,8 @@ tests:
               mountPath: /config
             - name: metadata
               mountPath: /metadata
+            - name: client-next
+              mountPath: /app/client-react/.next
 
   # The image listens on 80 by default, which the non-root container cannot bind, so the port
   # and the env var have to stay in step
@@ -324,3 +326,13 @@ tests:
           content:
             name: QUERY_LOGGING
             value: benchmark
+
+  - it: rejects a media mount that shadows the client runtime volume
+    set:
+      mediaMounts:
+        - name: client-next
+          mountPath: /audiobooks
+          size: 50Gi
+    asserts:
+      - failedTemplate:
+          errorMessage: 'mediaMounts name "client-next" is reserved by the chart. Pick another name; the mountPath is what libraries are added against.'
