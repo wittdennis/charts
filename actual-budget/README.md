@@ -1,6 +1,6 @@
 # actual-budget
 
-![Version: 0.0.0](https://img.shields.io/badge/Version-0.0.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 26.12.0](https://img.shields.io/badge/AppVersion-26.12.0-informational?style=flat-square)
+![Version: 1.0.0](https://img.shields.io/badge/Version-1.0.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 26.12.0](https://img.shields.io/badge/AppVersion-26.12.0-informational?style=flat-square)
 
 A Helm chart for Actual Budget.
 Actual is a local-first personal finance app; this chart runs its sync server, which stores budget files and syncs changes between devices.
