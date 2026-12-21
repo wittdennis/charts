@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.0.0](https://github.com/wittdennis/charts/compare/audiobookshelf-1.1.6...audiobookshelf-2.0.0) (2026-12-21)
+
+
+### ⚠ BREAKING CHANGES
+
+* **audiobookshelf:** Audiobookshelf 3 removes legacy user API tokens. Clients and scripts authenticating with them need API keys.
+
+### Bug Fixes
+
+* **audiobookshelf:** give the v3 web client a writable runtime directory ([04f069b](https://github.com/wittdennis/charts/commit/04f069b26f42540786bad3d896a3f262ae71026e))
+* **deps:** update ghcr.io/advplyr/audiobookshelf docker tag to v3 ([c645f77](https://github.com/wittdennis/charts/commit/c645f7743c20103a205e53eb9c735cbead6e06f8))
+
 ## [1.1.6](https://github.com/wittdennis/charts/compare/audiobookshelf-1.1.5...audiobookshelf-1.1.6) (2026-12-14)
 
 
