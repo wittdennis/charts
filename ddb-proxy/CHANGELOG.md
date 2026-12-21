@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.3](https://github.com/wittdennis/charts/compare/ddb-proxy-1.3.2...ddb-proxy-1.3.3) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/mrprimate/ddb-proxy docker tag to v0.0.29 ([f62a104](https://github.com/wittdennis/charts/commit/f62a1048e6d9175c57abf91b6a74c586407a972c))
+
 ## [1.3.2](https://github.com/wittdennis/charts/compare/ddb-proxy-1.3.1...ddb-proxy-1.3.2) (2026-12-03)
 
 
