@@ -4,7 +4,7 @@ description: |
   A Helm chart for Actual Budget.
   Actual is a local-first personal finance app; this chart runs its sync server, which stores budget files and syncs changes between devices.
 type: application
-version: 0.0.0
+version: 1.0.0
 appVersion: "26.12.0" # renovate: datasource=docker depName=docker.io/actualbudget/actual-server versioning=semver
 sources:
   - https://github.com/wittdennis/charts/tree/main/actual-budget
