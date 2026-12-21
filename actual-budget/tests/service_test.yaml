@@ -1,0 +1,28 @@
+suite: actual-budget.service value dependencies
+templates:
+  - templates/service.yaml
+tests:
+  - it: targets the named container port
+    asserts:
+      - isKind:
+          of: Service
+      - equal:
+          path: spec.ports[0]
+          value:
+            port: 80
+            targetPort: http
+            protocol: TCP
+            name: http
+
+  - it: renders the service type and port
+    set:
+      service:
+        type: LoadBalancer
+        port: 5006
+    asserts:
+      - equal:
+          path: spec.type
+          value: LoadBalancer
+      - equal:
+          path: spec.ports[0].port
+          value: 5006

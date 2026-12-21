@@ -21,6 +21,7 @@
     { "type": "test", "section": "Tests", "hidden": true }
   ],
   "packages": {
+    "actual-budget": { "component": "actual-budget" },
     "audiobookshelf": { "component": "audiobookshelf" },
     "calibre-web": { "component": "calibre-web" },
     "ddb-proxy": { "component": "ddb-proxy" },

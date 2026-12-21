@@ -1,0 +1,59 @@
+suite: actual-budget values validation
+templates:
+  - templates/deployment.yaml
+tests:
+  - it: rejects an unknown login method
+    set:
+      login.method: ldap
+    asserts:
+      - failedTemplate:
+          errorPattern: "at '/login/method': value must be one of"
+
+  # The server would start without a usable login
+  - it: requires the provider settings for openid
+    set:
+      login:
+        method: openid
+        allowedMethods:
+          - openid
+    asserts:
+      - failedTemplate:
+          errorPattern: "at '/openid/discoveryUrl': minLength"
+
+  - it: requires openid among the allowed methods when it is the login method
+    set:
+      login:
+        method: openid
+        allowedMethods:
+          - password
+      openid:
+        discoveryUrl: https://auth.example.com/.well-known/openid-configuration
+        clientId: actual
+        existingSecret: actual-oidc
+        serverHostname: https://budget.example.com
+    asserts:
+      - failedTemplate:
+          errorPattern: "at '/login/allowedMethods'"
+
+  - it: rejects an unknown user creation mode
+    set:
+      openid.userCreationMode: auto
+    asserts:
+      - failedTemplate:
+          errorPattern: "at '/openid/userCreationMode': value must be one of"
+
+  - it: rejects unknown top level values
+    set:
+      unknown: true
+    asserts:
+      - failedTemplate:
+          errorPattern: "additional properties 'unknown' not allowed"
+
+  # additionalRules is rendered as a list of rules, so a map would produce an invalid route
+  - it: rejects route rules given as a map
+    set:
+      route.additionalRules:
+        name: other
+    asserts:
+      - failedTemplate:
+          errorPattern: "at '/route/additionalRules': got object"

@@ -1,0 +1,42 @@
+suite: actual-budget.pvc-data value dependencies
+templates:
+  - templates/pvc-data.yaml
+tests:
+  - it: creates the data claim by default
+    asserts:
+      - isKind:
+          of: PersistentVolumeClaim
+      - equal:
+          path: metadata.name
+          value: RELEASE-NAME-actual-budget-data
+      - equal:
+          path: spec.accessModes
+          value:
+            - ReadWriteOnce
+      - equal:
+          path: spec.resources.requests.storage
+          value: 1Gi
+      - notExists:
+          path: spec.storageClassName
+
+  - it: sets the storage class
+    set:
+      persistence.data.className: fast
+    asserts:
+      - equal:
+          path: spec.storageClassName
+          value: fast
+
+  - it: renders nothing for an existing claim
+    set:
+      persistence.data.existingVolumeClaim: budget-data
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: renders nothing without persistence
+    set:
+      persistence.data.enabled: false
+    asserts:
+      - hasDocuments:
+          count: 0

@@ -1,0 +1,130 @@
+{{- $openid := eq .Values.login.method "openid" -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "actual-budget.fullname" . }}
+  labels:
+    {{- include "actual-budget.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "actual-budget.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "actual-budget.labels" . | nindent 8 }}
+        {{- with .Values.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      serviceAccountName: {{ include "actual-budget.serviceAccountName" . }}
+      automountServiceAccountToken: {{ .Values.serviceAccount.automount }}
+      {{- with .Values.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: {{ .Chart.Name }}
+          {{- with .Values.securityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          image: "{{ .Values.image.registry }}/{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: ACTUAL_PORT
+              value: "5006"
+            - name: ACTUAL_DATA_DIR
+              value: /data
+            - name: ACTUAL_LOGIN_METHOD
+              value: {{ .Values.login.method | quote }}
+            - name: ACTUAL_ALLOWED_LOGIN_METHODS
+              value: {{ ternary "openid" (join "," .Values.login.allowedMethods) (and $openid .Values.openid.enforce) | quote }}
+            {{- if $openid }}
+            - name: ACTUAL_OPENID_DISCOVERY_URL
+              value: {{ .Values.openid.discoveryUrl | quote }}
+            - name: ACTUAL_OPENID_CLIENT_ID
+              value: {{ .Values.openid.clientId | quote }}
+            - name: ACTUAL_OPENID_CLIENT_SECRET_FILE
+              value: /etc/actual/openid/client-secret
+            - name: ACTUAL_OPENID_SERVER_HOSTNAME
+              value: {{ .Values.openid.serverHostname | quote }}
+            - name: ACTUAL_OPENID_PROVIDER_NAME
+              value: {{ .Values.openid.providerName | quote }}
+            - name: ACTUAL_OPENID_AUTH_METHOD
+              value: {{ .Values.openid.authMethod | quote }}
+            - name: ACTUAL_OPENID_ENFORCE
+              value: {{ .Values.openid.enforce | quote }}
+            - name: ACTUAL_USER_CREATION_MODE
+              value: {{ .Values.openid.userCreationMode | quote }}
+            {{- end }}
+            {{- with .Values.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          ports:
+            - name: http
+              containerPort: 5006
+              protocol: TCP
+          livenessProbe:
+            {{- toYaml .Values.livenessProbe | nindent 12 }}
+          readinessProbe:
+            {{- toYaml .Values.readinessProbe | nindent 12 }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: data
+              mountPath: /data
+            {{- if $openid }}
+            - name: openid
+              mountPath: /etc/actual/openid
+              readOnly: true
+            {{- end }}
+          {{- with .Values.volumeMounts }}
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        - name: data
+        {{- if .Values.persistence.data.enabled }}
+          persistentVolumeClaim:
+            claimName: {{ .Values.persistence.data.existingVolumeClaim | default (include "actual-budget.dataPvcName" .) }}
+        {{- else }}
+          emptyDir: {}
+        {{- end }}
+        {{- if $openid }}
+        - name: openid
+          secret:
+            secretName: {{ .Values.openid.existingSecret }}
+            items:
+              - key: {{ .Values.openid.existingSecretKey }}
+                path: client-secret
+        {{- end }}
+      {{- with .Values.volumes }}
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
