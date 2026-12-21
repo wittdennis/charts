@@ -79,7 +79,7 @@ Validate the supplied values
 {{- end }}
 
 {{/* The names double as volume names, so they must be unique and must not shadow the chart's own volumes */}}
-{{- $reserved := list "tmp" "config" "metadata" }}
+{{- $reserved := list "tmp" "config" "metadata" "client-next" }}
 {{- $seen := dict }}
 {{- range .Values.mediaMounts }}
 {{- if has .name $reserved }}

@@ -1,0 +1,32 @@
+suite: deployment
+templates:
+  - templates/deployment.yaml
+tests:
+  - it: copies the web client runtime into a writable volume
+    asserts:
+      - equal:
+          path: spec.template.spec.initContainers[0].volumeMounts
+          value:
+            - name: client-next
+              mountPath: /client-next
+      - contains:
+          path: spec.template.spec.containers[0].volumeMounts
+          content:
+            name: client-next
+            mountPath: /app/client-react/.next
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: client-next
+            emptyDir: {}
+
+  - it: runs the init container from the same image as the app
+    set:
+      image.tag: 3.0.0-test
+    asserts:
+      - equal:
+          path: spec.template.spec.initContainers[0].image
+          value: ghcr.io/advplyr/audiobookshelf:3.0.0-test
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/advplyr/audiobookshelf:3.0.0-test
