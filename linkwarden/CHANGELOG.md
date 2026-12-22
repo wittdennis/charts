@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.5](https://github.com/wittdennis/charts/compare/linkwarden-1.1.4...linkwarden-1.1.5) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/linkwarden/linkwarden docker tag to v2.18.0 ([ddfe8c5](https://github.com/wittdennis/charts/commit/ddfe8c56c07cc75570852512bc35cb3618e0b6eb))
+
 ## [1.1.4](https://github.com/wittdennis/charts/compare/linkwarden-1.1.3...linkwarden-1.1.4) (2026-11-10)
 
 
