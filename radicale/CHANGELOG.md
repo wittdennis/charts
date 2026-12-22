@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.9](https://github.com/wittdennis/charts/compare/radicale-2.1.8...radicale-2.1.9) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/kozea/radicale docker tag to v3.9.4 ([130bb65](https://github.com/wittdennis/charts/commit/130bb6583c4000a6b8c93f653cad1765fabe90ec))
+
 ## [2.1.8](https://github.com/wittdennis/charts/compare/radicale-2.1.7...radicale-2.1.8) (2026-12-07)
 
 
