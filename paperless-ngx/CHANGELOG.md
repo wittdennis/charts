@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.0](https://github.com/wittdennis/charts/compare/paperless-ngx-2.2.3...paperless-ngx-2.3.0) (2026-12-28)
+
+
+### Features
+
+* **paperless-ngx:** add extraEnv value ([cb51ad3](https://github.com/wittdennis/charts/commit/cb51ad380fef818c7e8786945e517be64d689f0c))
+
 ## [2.2.3](https://github.com/wittdennis/charts/compare/paperless-ngx-2.2.2...paperless-ngx-2.2.3) (2026-12-22)
 
 
