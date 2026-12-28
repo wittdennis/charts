@@ -188,6 +188,7 @@ The `huggingface` backend is different from the other two: it runs the embedding
 | email.sending.port | int | `25` | Port for the email host |
 | email.sending.useTls | bool | `false` | Use tls for email sending |
 | email.sending.user | string | `nil` | User for authentication |
+| extraEnv | list | `[]` | Additional environment variables for the paperless-ngx container, e.g. `[{"name": "PAPERLESS_TASK_WORKERS", "value": "2"}]`. Do not repeat variables the chart already sets, use the matching value instead. All options can be found here: https://docs.paperless-ngx.com/configuration/ |
 | fullnameOverride | string | `""` |  |
 | hosting | object | `{"allowedHosts":[],"secretKey":{"create":true,"key":"key","name":null},"trustedClientIpHeader":null,"trustedProxies":[]}` | Settings pertaining to hosting |
 | hosting.allowedHosts | list | `[]` | Additional hostnames paperless accepts requests for, e.g. the in-cluster service name. `localhost` and the hostname of the ingress or route are always allowed. Use `["*"]` to accept any host. |
