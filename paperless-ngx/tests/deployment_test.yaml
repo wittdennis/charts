@@ -1,0 +1,15 @@
+suite: paperless-ngx.deployment
+templates:
+  - templates/deployment.yaml
+tests:
+  - it: appends extra env
+    set:
+      extraEnv:
+        - name: SSL_CERT_FILE
+          value: /etc/ssl/certs/ca-certificates.crt
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: SSL_CERT_FILE
+            value: /etc/ssl/certs/ca-certificates.crt

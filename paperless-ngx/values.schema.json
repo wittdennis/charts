@@ -488,6 +488,7 @@
       }
     },
 
+    "extraEnv": { "$ref": "#/$defs/objectList" },
     "volumes": { "$ref": "#/$defs/objectList" },
     "volumeMounts": { "$ref": "#/$defs/objectList" },
     "nodeSelector": { "$ref": "#/$defs/stringMap" },

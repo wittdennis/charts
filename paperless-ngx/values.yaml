@@ -433,6 +433,9 @@ autoscaling:
   targetCPUUtilizationPercentage: 80
   # targetMemoryUtilizationPercentage: 80
 
+# -- Additional environment variables for the paperless-ngx container, e.g. `[{"name": "PAPERLESS_TASK_WORKERS", "value": "2"}]`. Do not repeat variables the chart already sets, use the matching value instead. All options can be found here: https://docs.paperless-ngx.com/configuration/
+extraEnv: []
+
 # -- Additional volumes on the output Deployment definition.
 volumes: []
 # - name: foo
