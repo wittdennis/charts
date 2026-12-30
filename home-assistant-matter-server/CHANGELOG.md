@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.2.0](https://github.com/wittdennis/charts/compare/home-assistant-matter-server-5.1.2...home-assistant-matter-server-5.2.0) (2026-12-30)
+
+
+### Features
+
+* **home-assistant-matter-server:** add hostNetwork value ([e7f8816](https://github.com/wittdennis/charts/commit/e7f88168271747d837cc65fdf789ab70e229ce40))
+
 ## [5.1.2](https://github.com/wittdennis/charts/compare/home-assistant-matter-server-5.1.1...home-assistant-matter-server-5.1.2) (2026-12-17)
 
 
