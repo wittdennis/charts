@@ -104,6 +104,8 @@
 
     "enableServiceLinks": { "type": "boolean" },
 
+    "hostNetwork": { "type": "boolean" },
+
     "networkInterface": { "type": ["string", "null"] },
 
     "port": {

@@ -30,6 +30,15 @@ tests:
           path: spec.template.spec.dnsPolicy
           value: ClusterFirstWithHostNet
 
+  - it: runs on the pod network when host networking is disabled
+    set:
+      hostNetwork: false
+    asserts:
+      - notExists:
+          path: spec.template.spec.hostNetwork
+      - notExists:
+          path: spec.template.spec.dnsPolicy
+
   - it: defaults the image tag to the chart appVersion
     chart:
       appVersion: 9.9.9
