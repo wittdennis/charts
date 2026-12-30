@@ -86,6 +86,7 @@ dcl:
 | extraArgs | list | `[]` | Additional command line arguments appended to the matter server container args, e.g. `["--thread-rest-probe-port", "8082"]` |
 | extraEnv | list | `[]` | Additional environment variables for the matter server container, e.g. `[{"name": "DEFAULT_FABRIC_LABEL", "value": "Home"}]` |
 | fullnameOverride | string | `""` |  |
+| hostNetwork | bool | `true` | Run the pod on the node's network. The server needs mDNS and IPv6 link-local traffic to reach Matter devices, so only disable this if the pod is attached to their network another way, e.g. with a Multus macvlan interface |
 | image | object | `{"pullPolicy":"IfNotPresent","registry":"ghcr.io","repository":"matter-js/matterjs-server","tag":""}` | This sets the container image more information can be found here: https://kubernetes.io/docs/concepts/containers/images/ |
 | image.pullPolicy | string | `"IfNotPresent"` | This sets the pull policy for images. |
 | image.registry | string | `"ghcr.io"` | Container registry where the repository is hosted |
@@ -93,7 +94,7 @@ dcl:
 | image.tag | string | `""` | Overrides the image tag whose default is the chart appVersion. |
 | imagePullSecrets | list | `[]` | This is for the secretes for pulling an image from a private repository more information can be found here: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/ |
 | ingress | object | `{"annotations":{},"className":"","enabled":false,"hosts":[{"host":"chart-example.local","paths":[{"path":"/","pathType":"ImplementationSpecific"}]}],"tls":[]}` | This block is for setting up the ingress for more information can be found here: https://kubernetes.io/docs/concepts/services-networking/ingress/ |
-| listenAddresses | list | `[]` | IP addresses, interface names or absolute unix socket paths the WebSocket server binds to. Binds on all node interfaces if empty. The kubelet probes and the service reach the server through the node IP, so one of the entries has to cover it. |
+| listenAddresses | list | `[]` | IP addresses, interface names or absolute unix socket paths the WebSocket server binds to. Binds on all node interfaces if empty. The kubelet probes and the service reach the server through the pod IP (the node IP if `hostNetwork` is enabled), so one of the entries has to cover it. |
 | livenessProbe | object | `{"httpGet":{"path":"/health","port":"http"}}` | This is to setup the liveness and readiness probes more information can be found here: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/ |
 | lockFileRemover | object | `{"enabled":true,"image":{"registry":"docker.io","repository":"library/busybox","tag":"1.38.0"}}` | Init container to remove matter.lock files which can be left behind if the matter-server doesn't shut down cleanly |
 | lockFileRemover.enabled | bool | `true` | Flag to disable the init container |
@@ -117,7 +118,7 @@ dcl:
 | podAnnotations | object | `{}` | This is for setting Kubernetes Annotations to a Pod. For more information checkout: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/ |
 | podLabels | object | `{}` | This is for setting Kubernetes Labels to a Pod. For more information checkout: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/ |
 | podSecurityContext | object | `{"fsGroup":1000,"fsGroupChangePolicy":"OnRootMismatch","runAsGroup":1000,"runAsNonRoot":true,"runAsUser":1000,"seccompProfile":{"type":"RuntimeDefault"}}` | Security context of the pod. The image runs as 1000:1000; fsGroup hands existing data owned by another user over to it. Volumes without fsGroup support (e.g. hostPath) need a manual `chown -R 1000:1000` of the data. |
-| port | int | `5580` | Port of the WebSocket server and dashboard. Binds on the node directly because the pod uses the host network |
+| port | int | `5580` | Port of the WebSocket server and dashboard. Binds on the node directly if `hostNetwork` is enabled |
 | readinessProbe.httpGet.path | string | `"/health"` |  |
 | readinessProbe.httpGet.port | string | `"http"` |  |
 | resources | object | `{}` |  |
