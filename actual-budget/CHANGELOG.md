@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/wittdennis/charts/compare/actual-budget-1.0.0...actual-budget-1.0.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** update docker.io/actualbudget/actual-server docker tag to v27 ([ca102a0](https://github.com/wittdennis/charts/commit/ca102a04019db8f471e99e34ae0da5e7320384bd))
+
 ## 1.0.0 (2026-12-21)
 
 
