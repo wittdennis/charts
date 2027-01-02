@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.8](https://github.com/wittdennis/charts/compare/home-assistant-otbr-2.1.7...home-assistant-otbr-2.1.8) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/wittdennis/homeassistant-otbr docker tag to v4.2.8 ([1b8a51d](https://github.com/wittdennis/charts/commit/1b8a51d19f8897326b9390a6707ccde752efe65b))
+
 ## [2.1.7](https://github.com/wittdennis/charts/compare/home-assistant-otbr-2.1.6...home-assistant-otbr-2.1.7) (2026-10-24)
 
 
